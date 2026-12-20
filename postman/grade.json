@@ -1,9 +1,10 @@
 {
   "info": {
-    "_postman_id": "e38ec96c-e37b-4636-a0de-d7e75a9279f3",
+    "_postman_id": "2047ee23-a7a8-47b1-b0eb-b50820ef767a",
     "name": "Grade API",
     "description": "Four starting requests. Add the 100-point boundary case in Postman.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33350170"
   },
   "item": [
     {
@@ -65,6 +66,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"score\":59}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{baseUrl}}/api/grade",
           "host": [
@@ -74,15 +84,6 @@
             "api",
             "grade"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"score\":59}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
       "response": []
@@ -113,6 +114,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"score\":60}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{baseUrl}}/api/grade",
           "host": [
@@ -122,15 +132,6 @@
             "api",
             "grade"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"score\":60}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
       "response": []
@@ -161,6 +162,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"score\":101}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{baseUrl}}/api/grade",
           "host": [
@@ -170,15 +180,54 @@
             "api",
             "grade"
           ]
-        },
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 Score 100",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"100 is passing\", function () {",
+              "    pm.expect(pm.response.json()).to.deep.equal({ score: 100, passed: true });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\"score\":101}",
+          "raw": "{\"score\":100}",
           "options": {
             "raw": {
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/grade",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "grade"
+          ]
         }
       },
       "response": []
